@@ -83,8 +83,8 @@
     sort = -committerdate
 [init]
     templatedir = ~/.git-templates
-[includeIf "gitdir:~/workspace/work/"]
-    path = ~/workspace/work/.gitconfig
+[includeIf "gitdir:/opt/work/"]
+    path = /opt/work/.gitconfig
 [commit]
     gpgsign = true
 [gpg]
