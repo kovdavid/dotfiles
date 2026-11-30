@@ -25,7 +25,7 @@
 #define CSTAB LCTRL(KC_TAB) | MOD_LSHIFT
 
 // const KeyCoords combo1[] = { { 1, 2 }, { 1, 3 } }; // Esc
-const KeyCoords combo1[] = { { 1, 3 }, { 1, 6 } }; // Esc
+// const KeyCoords combo1[] = { { 1, 3 }, { 1, 6 } }; // Esc
 const KeyCoords combo2[] = { { 0, 6 }, { 0, 7 } }; // CTRL+A
 const KeyCoords combo3[] = { { 0, 6 }, { 0, 7 }, { 0, 8 } }; // CTRL+W
 
@@ -50,7 +50,7 @@ const KeyCoords combo17[] = { { 0, 0 }, { 0, 1 }, { 0, 2 } }; // Tab
 const KeyCoords combo18[] = { { 0, 7 }, { 0, 8 }, { 0, 9 } }; // Alt+P
 
 Combo combos[] = COMBOS({
-    COMBO(combo1, KC_ESCAPE),
+    // COMBO(combo1, KC_ESCAPE),
     COMBO(combo2, LCTRL(KC_A)),
     COMBO(combo3, LCTRL(KC_W)),
 

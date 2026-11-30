@@ -7,6 +7,8 @@ return {
   end,
   opts = {},
   keys = {
+    -- { "<leader>j", "bprev", desc = "Prev buffer"},
+    -- { "<leader>k", "bnext", desc = "Next buffer"},
     {
       "<leader>dw",
       function()
@@ -108,25 +110,6 @@ return {
       end,
       desc = "undotree",
     },
-
-    {
-      "<leader>ha",
-      function()
-        require("harpoon"):list():add()
-      end,
-      desc = "harpoon add",
-    },
-    {
-      "<leader>hl",
-      function()
-        require("harpoon").ui:toggle_quick_menu(require("harpoon"):list())
-      end,
-      desc = "harpoon list",
-    },
-    -- { "<C-y>", function() require("harpoon"):list():select(1) end, desc = "harpoon item 1" },
-    -- { "<C-u>", function() require("harpoon"):list():select(2) end, desc = "harpoon item 2" },
-    -- { "<C-i>", function() require("harpoon"):list():select(3) end, desc = "harpoon item 3" },
-
     { "<leader>lr", vim.lsp.buf.rename, desc = "rename" },
     {
       "<leader>ld",
