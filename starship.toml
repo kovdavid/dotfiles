@@ -24,7 +24,7 @@ format = '[$path]($style)'
 truncate_to_repo = true
 
 [custom.worktree]
-when = '[ "$(git rev-parse --git-dir 2>/dev/null)" != "$(git rev-parse --git-common-dir 2>/dev/null)" ]'
+when = '[ "$(git rev-parse --git-dir 2>/dev/null | xargs realpath)" != "$(git rev-parse --git-common-dir 2>/dev/null | xargs realpath)" ]'
 format = '🌳 '
 
 [git_branch]
