@@ -1,15 +1,9 @@
 local options = {
-    backup = false,                          -- creates a backup file
     clipboard = "unnamedplus,unnamed",       -- override both primary and clipboard
-    cmdheight = 1,                           -- more space in the neovim command line for displaying messages
-    complete = ".^5,w^5,b^5,u^5",            -- mini.completion's <C-n> fallback; no "o", LSP is stage one
+    complete = ".^5,w^5,b^5,u^5",            -- native <C-n>/<C-x> completion (nvim-cmp handles LSP)
     completeopt = "menuone,noselect,fuzzy,nosort",
     pumborder = "rounded",
     pummaxwidth = 60,
-    conceallevel = 0,                        -- so that `` is visible in markdown files
-    fileencoding = "utf-8",                  -- the encoding written to a file
-    hlsearch = true,                         -- highlight all matches on previous search pattern
-    incsearch = true,
     showmatch = true,
     ignorecase = true,                       -- ignore case in search patterns
     mouse = "a",                             -- allow the mouse to be used in neovim
@@ -21,11 +15,8 @@ local options = {
     splitbelow = true,                       -- force all horizontal splits to go below current window
     splitright = true,                       -- force all vertical splits to go to the right of current window
     swapfile = false,                        -- creates a swapfile
-    joinspaces = false,
     termguicolors = true,                    -- set term gui colors (most terminals support this)
-    timeout = true,
-    timeoutlen = 300,                        -- time to wait for a mapped sequence to complete (in milliseconds)
-    undofile = false,                        -- enable persistent undo
+    timeoutlen = 200,                        -- time to wait for a mapped sequence to complete (in milliseconds)
     updatetime = 300,                        -- faster completion (4000ms default)
     writebackup = false,                     -- if a file is being edited by another program (or was written to file while editing with another program), it is not allowed to be edited
     expandtab = true,                        -- convert tabs to spaces
@@ -36,11 +27,8 @@ local options = {
     cursorline = true,                       -- highlight the current line
     number = true,                           -- set numbered lines
     relativenumber = true,                   -- set relative numbered lines
-    numberwidth = 4,                         -- set number column width to 2 {default 4}
-    showcmd = true,
 
     signcolumn = "yes",                      -- always show the sign column, otherwise it would shift the text each time
-    wrap = true,                             -- display lines as one long line
     linebreak = true,                        -- companion to wrap, don't split words
     scrolloff = 3,                           -- minimal number of screen lines to keep above and below the cursor
     sidescrolloff = 3,                       -- minimal number of screen columns either side of cursor if wrap is `false`
@@ -52,10 +40,6 @@ local options = {
 
     colorcolumn = "120",
     title = true,
-    errorbells = false,
-
-    cursorbind = false,
-    scrollbind = false,
 
     fillchars = { vert = '│', stlnc = '—', trunc = '…'},
 
@@ -76,10 +60,6 @@ local swapdir = os.getenv("VIM_SWAPDIR")
 if swapdir and vim.fn.isdirectory(swapdir) == 1 then
     options["directory"] = swapdir .. "//"
     options["swapfile"] = true
-end
-
-if vim.fn.has("ide") == 1 then
-    options["ideajoin"] = true
 end
 
 for key, value in pairs(options) do

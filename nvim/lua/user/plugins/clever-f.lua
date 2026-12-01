@@ -1,6 +1,6 @@
 return {
   "rhysd/clever-f.vim",
-  keys = "f",
+  keys = { "f", "F", "t", "T" },
   config = function()
     vim.g.clever_f_across_no_line = 1
     vim.g.clever_f_smart_case = 1

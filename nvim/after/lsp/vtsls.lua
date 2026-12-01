@@ -13,10 +13,9 @@ return {
       preferences = {
         importModuleSpecifier = "non-relative",
       },
-      inlayHints = { enabled = false },
     },
     javascript = {
-      updateImportsOnFileMove = "always",
+      updateImportsOnFileMove = { enabled = "always" },
       preferences = {
         importModuleSpecifier = "non-relative",
       },
@@ -25,15 +24,9 @@ return {
       enableMoveToFileCodeAction = true,
       autoUseWorkspaceTsdk = true,
       experimental = {
-        maxInlayHintLength = 15,
         completion = {
           enableServerSideFuzzyMatch = true,
         },
-      },
-    },
-    init_options = {
-      preferences = {
-        disableSuggestions = false,
       },
     },
   },

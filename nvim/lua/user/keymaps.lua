@@ -10,8 +10,6 @@ vim.g.mapleader = ","
 vim.g.maplocalleader = "\\"
 
 local function highlight_word(args)
-    print("calling function")
-
     local highlight = fn.expand('<cword>')
     if args.exact_match then
         highlight = "\\<" .. highlight .. "\\>"
@@ -25,37 +23,8 @@ keymap("n", "<leader>/", ":nohlsearch<CR>", opts)
 keymap("n", "<leader>>", function() highlight_word({ exact_match = true }) end, opts)
 keymap("n", "<leader>?", function() highlight_word({ exact_match = false }) end, opts)
 
-if not table.unpack then
-    table.unpack = unpack
-end
-
-local function get_visual_single_line()
-    local _, start_line, start_col = table.unpack(vim.fn.getpos('v'))
-    local _, end_line, end_col = table.unpack(vim.fn.getpos('.'))
-
-    if start_line ~= end_line then
-        return nil
-    end
-
-    local from = start_col
-    local to = end_col
-
-    if start_col > end_col then
-        from = end_col
-        to = start_col
-    end
-
-    local selection = vim.api.nvim_buf_get_text(0, start_line - 1, from - 1, end_line - 1, to, {})[1]
-
-    selection = string.gsub(selection, "/", "\\/")
-    selection = string.gsub(selection, "\r", "")
-    selection = string.gsub(selection, "\n", "")
-
-    return selection
-end
-
 local function replace_selection()
-    local selection = get_visual_single_line()
+    local selection = require("user.utils").get_visual_single_line()
 
     if selection == nil then
         print("More than 1 line selected!")
@@ -70,21 +39,6 @@ local function replace_selection()
 end
 
 keymap("v", "<C-r>", function() replace_selection() end, opts)
-
-local function grep_selection(opts)
-    local selection = get_visual_single_line()
-
-    if selection == nil then
-        print("More than 1 line selected!")
-        return
-    end
-
-    if opts.full_word then
-        selection = '\\b' .. selection .. '\\b'
-    end
-
-    require('telescope.builtin').live_grep({ default_text = selection })
-end
 
 keymap("v", ">", ">gv", opts)
 keymap("v", "<", "<gv", opts)
@@ -104,12 +58,6 @@ keymap("n", "QW", "<C-W><C-W>:setlocal winwidth=121<CR>", opts)
 keymap("n", "qe", ":tabprev<CR>", opts)
 keymap("n", "qr", ":tabnext<CR>", opts)
 keymap("n", "<c-t>", ":tabnew<CR>", opts)
-
--- split navigation
-keymap("n", "<C-H>", "<C-W><C-H>", opts)
-keymap("n", "<C-J>", "<C-W><C-J>", opts)
-keymap("n", "<C-K>", "<C-W><C-K>", opts)
-keymap("n", "<C-L>", "<C-W><C-L>", opts)
 
 keymap("i", "<c-f>", "<c-x><c-f>", opts)              -- autocomplete files
 

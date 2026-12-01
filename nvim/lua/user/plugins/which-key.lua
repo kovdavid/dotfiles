@@ -1,10 +1,6 @@
 return {
   "folke/which-key.nvim",
   event = "VeryLazy",
-  init = function()
-    vim.o.timeout = true
-    vim.o.timeoutlen = 200
-  end,
   opts = {},
   keys = {
     -- { "<leader>j", "bprev", desc = "Prev buffer"},
@@ -258,26 +254,16 @@ return {
     { "go", vim.lsp.buf.type_definition, desc = "Type definition" },
     { "gs", vim.lsp.buf.signature_help, desc = "Signature help" },
     { "<leader>bc", ":%s/\\e\\[[0-9;]*m//g<CR>", desc = "Clear Bash escape sequences" },
-    { "<leader>jc", ":%!jq --compact-output<CR>", desc = "jq compact", mode = { "v", "n" } },
-    { "<leader>jf", ":%!jq --indent 4<CR>", desc = "jq format", mode = { "v", "n" } },
-    { "<leader>js", ":%!jq --sort-keys --indent 4<CR>", desc = "jq format", mode = { "v", "n" } },
-    { "<leader>jg", ":%!gron<CR>", desc = "gron format", mode = { "v", "n" } },
-    { "<leader>ju", ":%!gron -u<CR>", desc = "gron unformat", mode = { "v", "n" } },
-
-    {
-      "<leader>oc",
-      function()
-        require("orgmode").capture:open_template_by_shortcut("t")
-      end,
-      desc = "Org capture: Todo",
-    },
-    {
-      "<leader>os",
-      function()
-        require("orgmode").action("org_mappings.todo_next_state")
-      end,
-      desc = "Org state",
-    },
+    { "<leader>jc", ":%!jq --compact-output<CR>", desc = "jq compact" },
+    { "<leader>jf", ":%!jq --indent 4<CR>", desc = "jq format" },
+    { "<leader>js", ":%!jq --sort-keys --indent 4<CR>", desc = "jq sort" },
+    { "<leader>jg", ":%!gron<CR>", desc = "gron format" },
+    { "<leader>ju", ":%!gron -u<CR>", desc = "gron unformat" },
+    { "<leader>jc", ":!jq --compact-output<CR>", desc = "jq compact", mode = "v" },
+    { "<leader>jf", ":!jq --indent 4<CR>", desc = "jq format", mode = "v" },
+    { "<leader>js", ":!jq --sort-keys --indent 4<CR>", desc = "jq sort", mode = "v" },
+    { "<leader>jg", ":!gron<CR>", desc = "gron format", mode = "v" },
+    { "<leader>ju", ":!gron -u<CR>", desc = "gron unformat", mode = "v" },
     {
       "<leader>yc",
       function()

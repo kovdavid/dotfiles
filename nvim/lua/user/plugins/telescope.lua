@@ -1,6 +1,7 @@
 return {
   "nvim-telescope/telescope.nvim",
   dependencies = {
+    "nvim-lua/plenary.nvim",
     {
       "nvim-telescope/telescope-fzf-native.nvim",
       build = "make",
@@ -13,11 +14,11 @@ return {
       end,
       dependencies = {
         "kkharji/sqlite.lua",
-        { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+        "nvim-telescope/telescope-fzf-native.nvim",
       },
     },
   },
-  config = function(plugin, opts)
+  config = function()
     require("telescope").setup({
       defaults = {
         mappings = {

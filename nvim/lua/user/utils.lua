@@ -1,8 +1,8 @@
 local M = {}
 
 function M.get_visual_single_line()
-    local _, start_line, start_col = table.unpack(vim.fn.getpos('v'))
-    local _, end_line, end_col = table.unpack(vim.fn.getpos('.'))
+    local _, start_line, start_col = unpack(vim.fn.getpos('v'))
+    local _, end_line, end_col = unpack(vim.fn.getpos('.'))
 
     if start_line ~= end_line then
         return nil
