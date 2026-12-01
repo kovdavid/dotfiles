@@ -17,6 +17,7 @@ local.properties
 .eslintcache
 worktree/
 mise.toml
+mise.local.toml
 .scratch/
 GLOSSARY.md
 
