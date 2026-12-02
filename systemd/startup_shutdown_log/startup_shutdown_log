@@ -1,3 +1,6 @@
 #!/bin/bash
 
 echo "$(date '+%FT%T') $1" >> /opt/clean_manually/power.log
+
+SCRIPT="/opt/work/common/bin/on-wake.sh"
+[ -x "$SCRIPT" ] && bash $SCRIPT
