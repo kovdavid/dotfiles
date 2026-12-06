@@ -119,6 +119,7 @@ if [ -d /opt/mise ] ; then
     mkdir -p /opt/mise/data /opt/mise/cache
     export MISE_DATA_DIR=/opt/mise/data
     export MISE_CACHE_DIR=/opt/mise/cache
+    export MISE_ENV_SHELL_EXPAND=false
 
     [[ -n "$(which mise 2>/dev/null)" ]] && eval "$(mise activate bash)"
 fi
