@@ -1,0 +1,8 @@
+#!/bin/bash
+
+python -m http.server 9323 --bind 127.0.0.1 &
+server=$!
+trap 'kill $server 2>/dev/null' EXIT
+until curl -s -o /dev/null http://127.0.0.1:9323; do sleep 0.1; done
+firefox -P work http://127.0.0.1:9323 >/dev/null 2>&1 &
+wait $server
