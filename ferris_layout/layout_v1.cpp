@@ -48,6 +48,16 @@ const KeyCoords combo16[] = { { 0, 0 }, { 0, 1 } };           // Enter
 const KeyCoords combo17[] = { { 0, 0 }, { 0, 1 }, { 0, 2 } }; // Tab
 
 const KeyCoords combo18[] = { { 0, 7 }, { 0, 8 }, { 0, 9 } }; // Alt+P
+const KeyCoords combo19[] = {
+    { 0, 0 },
+    { 0, 1 },
+    { 0, 2 },
+    { 0, 3 },
+    { 0, 6 },
+    { 0, 7 },
+    { 0, 8 },
+    { 0, 9 }
+}; // BOOTLOADER
 
 Combo combos[] = COMBOS({
     // COMBO(combo1, KC_ESCAPE),
@@ -72,7 +82,8 @@ Combo combos[] = COMBOS({
     COMBO(combo16, KC_ENTER),
     COMBO(combo17, KC_TAB),
 
-    COMBO(combo18, LALT(KC_P))
+    COMBO(combo18, LALT(KC_P)),
+    COMBO(combo19, BOOTLOADER)
 });
 
 MacroStep m1_steps[] = {
